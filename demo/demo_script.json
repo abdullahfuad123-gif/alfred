@@ -1,0 +1,57 @@
+[
+ {
+  "id": "Q1",
+  "title": "Top ODs on CAI",
+  "question": "Show me the top 3 ODs on CAI"
+ },
+ {
+  "id": "Q2",
+  "title": "Winter peak availability",
+  "question": "What's our availability during winter peak?"
+ },
+ {
+  "id": "Q3",
+  "title": "When bookings come in",
+  "question": "What's the best way or graph to check when I'm getting the most bookings?"
+ },
+ {
+  "id": "Q4",
+  "title": "NBO no-shows last week",
+  "question": "What was my average weekly no-show number on NBO for last week?"
+ },
+ {
+  "id": "Q5",
+  "title": "Inventory FA daily tasks",
+  "question": "What are the daily tasks of a flight analyst in inventory?"
+ },
+ {
+  "id": "Q6",
+  "title": "Pricing FA daily tasks",
+  "question": "What are the daily tasks of a flight analyst in pricing?"
+ },
+ {
+  "id": "Q7",
+  "title": "NBO connector flight",
+  "question": "What is the connector flight on NBO (the flight with the most 6th freedom passengers)?"
+ },
+ {
+  "id": "Q8",
+  "title": "June-July bookings vs LY",
+  "question": "How are we doing compared to last year on bookings in June and July?"
+ },
+ {
+  "id": "Q9",
+  "title": "Two-leg flights: which leg",
+  "question": "On 2-legged flights like LUN-DXB, which leg is the more important one or needs tighter controls?"
+ },
+ {
+  "id": "Q10",
+  "title": "JNB pricing in October",
+  "question": "How is JNB priced in October, per RBD?"
+ },
+ {
+  "id": "Q11",
+  "title": "Next winter availability",
+  "question": "What's our availability for next winter?"
+ }
+]

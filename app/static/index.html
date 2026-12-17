@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Alfred · RO analyst assistant</title>
+<link rel="icon" href="/static/alfred.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<script>try{var t=localStorage.getItem("alfred-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script src="/plotly.min.js" defer></script>
+</head>
+<body class="is-empty">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="brand">
+      <img src="/static/alfred.svg" alt="" class="brand-logo">
+      <div class="brand-text"><div class="brand-name">Alfred</div><div class="brand-sub">RO analyst assistant</div></div>
+      <button class="icon-btn only-mobile" id="closeSidebar" title="Close menu" aria-label="Close menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button class="new-chat" id="newChat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>New chat</span><kbd class="kbd">Ctrl K</kbd></button>
+
+    <div class="side-section grow">
+      <div class="side-head"><span>Your chats</span></div>
+      <div id="chatList" class="chat-list"></div>
+    </div>
+
+    <div class="side-foot">
+      <div class="fb-nudge" id="fbNudge">
+        <div class="fb-nudge-title">You're testing Alfred</div>
+        <div class="fb-nudge-text">Rate any answer with <span class="fb-ic up" aria-hidden="true"></span> or <span class="fb-ic down" aria-hidden="true"></span>. Every note helps make it better.</div>
+      </div>
+      <div class="foot-row">
+        <button class="foot-link" id="aboutBtn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.2M12 7.9v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>About Alfred</button>
+        <div class="foot-btns">
+          <button class="icon-btn" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark theme"><svg class="ic-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="openSidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="title" id="chatTitle">New chat</div>
+      <div class="badges"><span class="badge" id="asOfBadge" title="Alfred uses made-up numbers for this test. Nothing here is real Emirates data.">Synthetic data · as of 8 Dec 2026</span></div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="thread" id="thread"></div>
+    </div>
+
+    <div class="qq-wrap sug" id="sug">
+      <button type="button" class="sug-btn" id="qqBtn" aria-haspopup="true" aria-expanded="false" title="Suggested questions" aria-label="Suggested questions"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="sug-badge" id="sugBadge" hidden></span></button>
+      <div class="qq-pop sug-pop" id="qqPop" role="menu" hidden></div>
+    </div>
+    <div class="composer">
+      <div class="composer-inner">
+        <form class="box" id="form" autocomplete="off">
+          <textarea id="input" dir="auto" rows="1" placeholder="Ask about any Africa route, flight or market…" aria-label="Message Alfred"></textarea>
+          <button type="submit" class="send" id="sendBtn" title="Send (Enter)" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <div class="hint"><span>Read-only</span><i></i><span>Synthetic data</span><i></i><span>Every figure is checked against the database</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Settings: theme and About only -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-head"><h2 id="setTitle">Settings</h2><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="modal-body">
+      <div class="set-row">
+        <div><div class="set-label">Appearance</div><div class="muted small">Light, dark, or follow this computer.</div></div>
+        <div class="segmented" id="themeSeg" role="radiogroup" aria-label="Appearance">
+          <button role="radio" data-theme-opt="light">Light</button><button role="radio" data-theme-opt="dark">Dark</button><button role="radio" data-theme-opt="system">Auto</button>
+        </div>
+      </div>
+      <div class="about" id="aboutSection">
+        <div class="about-head"><img src="/static/alfred.svg" alt="" class="about-logo"><div><div class="about-name">About Alfred</div><div class="muted small">RO flight analyst assistant · prototype</div></div></div>
+        <dl class="about-list">
+          <div><dt>Data</dt><dd>Synthetic data as of <b id="aboutAsOf">8 Dec 2026</b>. Made-up numbers shaped like the Africa network; nothing here is real Emirates data.</dd></div>
+          <div><dt>Access</dt><dd>Read-only. Alfred looks things up and explains them; it can't change anything.</dd></div>
+          <div><dt>Checks</dt><dd>Every figure in an answer is matched back to a database query before you see it.</dd></div>
+          <div><dt>Model</dt><dd>Built on Anthropic's Claude.</dd></div>
+          <div><dt>Made by</dt><dd>A prototype by an RO Inventory analyst, Abdalla Al Haj.</dd></div>
+          <div><dt>Feedback</dt><dd>Your thumbs up, thumbs down and notes are saved on this laptop for the Alfred team.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

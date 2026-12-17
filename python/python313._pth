@@ -1,0 +1,8 @@
+python313.zip
+.
+Lib\site-packages
+..
+
+# ".." = the folder that contains this python folder (the Alfred app folder), so "python -m app" works from anywhere.
+# Paths are relative to this file, never to PATH or the registry.
+import site

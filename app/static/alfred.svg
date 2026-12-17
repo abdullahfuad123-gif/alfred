@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alfred">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2B4F"/><stop offset="1" stop-color="#101A33"/></linearGradient>
+    <clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#bg)"/>
+  <g clip-path="url(#c)"><g transform="translate(32 40) scale(1.2) translate(-32 -40)">
+    <!-- tailcoat and shirt -->
+    <path d="M6 64 C8 50 18 45 32 45 C46 45 56 50 58 64 Z" fill="#0A1124"/>
+    <path d="M24 46 L32 60 L40 46 C37 45.2 34.6 45 32 45 C29.4 45 27 45.2 24 46 Z" fill="#F7F4EE"/>
+    <!-- collar wings -->
+    <path d="M25.5 45.6 L32 50 L29.6 52.6 Z" fill="#FFFFFF"/>
+    <path d="M38.5 45.6 L32 50 L34.4 52.6 Z" fill="#FFFFFF"/>
+    <!-- neck -->
+    <path d="M27.5 39 L36.5 39 L36 46.2 L28 46.2 Z" fill="#E9CFAF"/>
+    <!-- face -->
+    <ellipse cx="32" cy="28.5" rx="11.2" ry="12.6" fill="#F4DDC2"/>
+    <ellipse cx="20.9" cy="29.5" rx="1.9" ry="2.8" fill="#EBCBA8"/>
+    <ellipse cx="43.1" cy="29.5" rx="1.9" ry="2.8" fill="#EBCBA8"/>
+    <!-- slicked hair with a side part -->
+    <path d="M20.6 27 C19.6 17.5 25 13 32.4 13 C40.2 13 44.8 17.8 43.6 27 C42.6 22.4 40.4 20.2 36.8 19.6 C33.4 19.1 29.8 19.6 27.4 20.6 C24 22 21.6 23.8 20.6 27 Z" fill="#1A1A22"/>
+    <path d="M27.6 20.4 C29.6 18.4 33.4 17.4 36.6 17.8" stroke="#3B3B48" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+    <!-- brows and eyes -->
+    <path d="M25.4 25.4 C26.6 24.6 28.2 24.6 29.3 25.3" stroke="#1A1A22" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M34.7 25.3 C35.8 24.6 37.4 24.6 38.6 25.4" stroke="#1A1A22" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <circle cx="27.4" cy="28.4" r="1.15" fill="#1A1A22"/>
+    <circle cx="36.6" cy="28.4" r="1.15" fill="#1A1A22"/>
+    <!-- nose and moustache -->
+    <path d="M32 28.6 C31.4 31 31.2 32.2 32.3 32.6" stroke="#D8B48E" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+    <path d="M32 34.1 C29.8 32.8 26.6 33.2 25.2 35.6 C27.4 35 29.6 35.4 32 35.6 C34.4 35.4 36.6 35 38.8 35.6 C37.4 33.2 34.2 32.8 32 34.1 Z" fill="#1A1A22"/>
+    <path d="M29.6 37.6 C31.1 38.3 32.9 38.3 34.4 37.6" stroke="#C99A78" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <!-- gold bow tie -->
+    <path d="M32 48.6 L24.6 44.8 L24.6 52.4 Z" fill="#C9A227"/>
+    <path d="M32 48.6 L39.4 44.8 L39.4 52.4 Z" fill="#C9A227"/>
+    <rect x="29.8" y="46.6" width="4.4" height="4" rx="1.2" fill="#E2BE48"/>
+  </g></g>
+</svg>

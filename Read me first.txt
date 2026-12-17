@@ -1,0 +1,31 @@
+ALFRED - an AI assistant for RO flight analysts (prototype)
+==========================================================
+
+HOW TO START
+  1. Plug in the USB stick and open it.
+  2. Double-click "Start Alfred.bat".
+  3. Your browser opens Alfred after a few seconds. Keep the black window open while you use it.
+     (If Windows says "Windows protected your PC": click "More info", then "Run anyway".)
+
+WHAT TO TRY
+  - Click "Quick questions" above the chat box for 8 ready-made questions.
+  - Or ask anything about the Africa network in your own words, for example:
+      "How is NBO pacing vs last year?"   "Top 5 POS on ADD for January"
+      "Which ROOR tool shows pace vs last year?"   "I'm new to RO, what is BSF?"
+  - "Alfred question bank.xlsx" on this stick has about 190 more questions to try.
+  - Try to break it: odd questions, follow-ups ("and ADD?", "make it a chart"), things it can't know.
+
+WHAT ALFRED DOES
+  - Answers from the data with numbers first, then explains what they mean in plain words.
+  - Shows its working: click "How I got this" under any answer. "Excel" downloads the numbers behind the answer.
+  - Explains RO terms for new joiners and points you to ROOR or the FA workflow on SharePoint.
+  - It is read-only: it cannot change anything in any system.
+
+PLEASE GIVE FEEDBACK
+  - Use the thumbs up / thumbs down under each answer (thumbs down lets you add a note).
+
+GOOD TO KNOW
+  - All data is SYNTHETIC (made up for this demo), as of 8 Dec 2026, Africa routes only.
+  - Each answer takes about 10-30 seconds. The square button stops a long answer.
+  - Needs internet. If it says it can't reach the model, check your connection (or the company proxy).
+  - To stop Alfred, close the black window.
